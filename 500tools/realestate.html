@@ -490,10 +490,179 @@ a:hover { text-decoration: underline; }
   padding-right: 36px; -webkit-appearance: none; -moz-appearance: none; appearance: none;
 }
 .t-color { padding: 4px; height: 46px; cursor: pointer; }
+
+/* ============== Library promo (added) ============== */
+.lib-top {
+  background: linear-gradient(90deg, #0b1220, #11254a);
+  color: #fef3ec; text-align: center; padding: 9px 14px;
+  font-size: 13px; letter-spacing: .02em;
+}
+.lib-top b { color: #ff7a3d; }
+.lib-top a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+.nav-buy-lib {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 999px;
+  background: #ff7a3d; color: #fff !important; font-weight: 700; font-size: 12.5px;
+  transition: background .18s;
+}
+.nav-buy-lib:hover { background: #e25a17; text-decoration: none !important; }
+.nav-buy-lib::after { content: " →"; }
+
+.lib-promo {
+  max-width: 1080px; margin: 50px auto 30px; padding: 0 22px;
+}
+.lib-promo-card {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px;
+  padding: 44px 44px; border-radius: 24px;
+  background:
+    radial-gradient(700px 350px at 100% 100%, rgba(255,122,61,.22), transparent 60%),
+    linear-gradient(160deg, #0b1730, #050b16);
+  color: #fff;
+  box-shadow: 0 28px 60px rgba(11,18,32,.18);
+}
+.lib-promo-card::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 44px 44px;
+  mask-image: radial-gradient(at 0% 0%, #000, transparent 70%);
+  pointer-events: none;
+}
+.lib-promo-eye {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 13px; border-radius: 999px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+  color: #fdbb91; font-size: 12px; font-weight: 800;
+  letter-spacing: .04em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.lib-promo-card h3 {
+  position: relative;
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(24px, 3vw, 36px); font-weight: 900;
+  line-height: 1.18; color: #fff; margin: 0;
+  letter-spacing: -.008em;
+}
+.lib-promo-card h3 .hl { color: #ff7a3d; }
+.lib-promo-card p {
+  position: relative;
+  margin: 14px 0 0; color: #c0cbdc; font-size: 15.5px; line-height: 1.7;
+}
+.lib-promo-meta {
+  position: relative;
+  display: flex; flex-wrap: wrap; gap: 16px;
+  margin: 18px 0;
+}
+.lib-promo-meta div {
+  display: inline-flex; gap: 8px; align-items: baseline;
+  color: #e7eef9; font-size: 13.5px;
+}
+.lib-promo-meta b { color: #fff; font-family: "Noto Serif TC", serif; font-size: 19px; }
+.lib-promo-cta {
+  position: relative;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.btn-library-buy {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 14px 26px; border-radius: 999px;
+  background: linear-gradient(180deg, #ff8c52, #ff7a3d);
+  color: #fff; font-weight: 800; font-size: 15px;
+  box-shadow: 0 16px 30px -10px rgba(226, 90, 23, 0.55);
+  transition: all .18s ease;
+}
+.btn-library-buy:hover { background: linear-gradient(180deg, #ff7a3d, #e25a17); text-decoration: none; transform: translateY(-1px); }
+.btn-library-buy::after { content: " →"; }
+.btn-library-ghost {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 13px 22px; border-radius: 999px;
+  background: rgba(255,255,255,.05); color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+  font-weight: 700; font-size: 14.5px;
+  transition: all .18s ease;
+}
+.btn-library-ghost:hover { background: rgba(255,255,255,.1); text-decoration: none; }
+.btn-library-ghost::after { content: " ›"; }
+.lib-promo-price {
+  position: relative;
+  display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px;
+}
+.lib-promo-price .now {
+  font-family: "Noto Serif TC", serif; font-size: 38px;
+  line-height: 1; color: #fff; font-weight: 900;
+}
+.lib-promo-price .now em {
+  font-style: normal; font-size: 18px;
+  color: #ff7a3d; margin-right: 4px;
+  font-family: "Inter", sans-serif; font-weight: 800;
+}
+.lib-promo-price .was { color: #8aa0c8; text-decoration: line-through; font-size: 16px; }
+.lib-promo-price .save {
+  padding: 3px 8px; background: #ff7a3d; color: #fff;
+  font-size: 11.5px; font-weight: 800; border-radius: 5px;
+}
+.lib-promo-images {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.lib-promo-images img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  background: #0a142a; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 12px 24px rgba(0,0,0,.3);
+}
+
+@media (max-width: 900px) {
+  .lib-promo-card { grid-template-columns: 1fr; padding: 30px 24px; }
+  .lib-promo-images { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 500px) {
+  .lib-promo-card { padding: 26px 20px; }
+  .lib-promo-cta { width: 100%; }
+  .btn-library-buy, .btn-library-ghost { flex: 1; justify-content: center; }
+}
+
+/* Floating sticky CTA */
+.lib-float {
+  position: fixed; z-index: 90;
+  left: 50%; bottom: 16px;
+  transform: translate(-50%, 20px);
+  width: min(620px, calc(100% - 24px));
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 12px;
+  padding: 10px 12px 10px 18px;
+  border-radius: 14px;
+  background: rgba(11,18,32,.94);
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  backdrop-filter: blur(14px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.lib-float.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.lib-float b { display: block; line-height: 1.3; font-size: 14px; }
+.lib-float b em { font-style: normal; color: #ff7a3d; font-family: "Noto Serif TC", serif; font-size: 17px; margin-right: 4px; }
+.lib-float span { color: #b6c5e4; font-size: 12px; }
+.lib-float a {
+  display: inline-flex; align-items: center;
+  padding: 10px 18px; border-radius: 10px;
+  background: #ff7a3d; color: #fff; font-weight: 800; font-size: 14px;
+  white-space: nowrap;
+}
+.lib-float a:hover { background: #e25a17; text-decoration: none; }
+
+@media (max-width: 600px) {
+  .lib-float { grid-template-columns: 1fr; padding: 12px; }
+  .lib-float a { width: 100%; justify-content: center; }
+}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0268893833921284" crossorigin="anonymous"></script>
 </head>
 <body class="theme-realestate">
+<div class="lib-top">免費工具 · <b>建築家 CAD 圖庫 NT$2,800</b> 一次買斷 4,200+ DWG · <a href="../">前往圖庫 →</a></div>
 <nav class="nav"><div class="nav-inner">
   <a href="index.html" class="nav-brand">🛠 500 Tools</a>
   <div class="nav-links">
@@ -502,6 +671,7 @@ a:hover { text-decoration: underline; }
     <a href="realestate.html">房地產</a>
     <a href="landscape.html">景觀園藝</a>
     <a href="mep.html">機電水電</a>
+    <a class="nav-buy-lib" href="../">取得 CAD 圖庫</a>
   </div>
 </div></nav>
 
@@ -516,6 +686,36 @@ a:hover { text-decoration: underline; }
 
 <div class="cats" id="cats" role="tablist"></div>
 <main class="tools-grid" id="tools"></main>
+<section class="lib-promo">
+  <div class="lib-promo-card">
+    <div>
+      <span class="lib-promo-eye">▼ 給房地產專業者的 18 年累積</span>
+      <h3>用完工具，把整套 <span class="hl">4,200+ DWG 圖庫</span><br>帶回事務所。</h3>
+      <p>用過貸款與投報試算，把整套設計圖庫推薦給合作的建築師與設計師。立面、剖面、牆身、樓梯、結構詳圖、門窗五金、衛浴廚具 — 全部依台灣建築工作流整理好。下班前付款，下班前就能交圖。</p>
+      <div class="lib-promo-meta">
+        <div><b>4,200+</b><span>DWG / DXF</span></div>
+        <div><b>1,842★</b><span>事務所 4.9 評分</span></div>
+        <div><b>30 秒</b><span>寄送下載連結</span></div>
+        <div><b>7 天</b><span>不滿意退款</span></div>
+      </div>
+      <div class="lib-promo-price">
+        <div class="now"><em>NT$</em>2,800</div>
+        <span class="was">NT$ 4,200</span>
+        <span class="save">省 33%</span>
+      </div>
+      <div class="lib-promo-cta">
+        <a href="../#buy" class="btn-library-buy">立即購買圖庫</a>
+        <a href="../#gallery" class="btn-library-ghost">先看 36 張圖例</a>
+      </div>
+    </div>
+    <div class="lib-promo-images" aria-hidden="true">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/a2/a2-1.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b9/sshot-3.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b3/sshot-11.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b7-1/sshot-5.jpg" alt="">
+    </div>
+  </div>
+</section>
 
 <div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-0268893833921284" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
 
@@ -586,5 +786,23 @@ a:hover { text-decoration: underline; }
 <script>
 window.TOOLS = [{"n":1,"name":"房貸月付試算 (本息平均)","desc":"等額本息每月還款金額","cat":"貸款試算"},{"n":2,"name":"房貸總利息計算","desc":"全期利息總額","cat":"貸款試算"},{"n":3,"name":"寬限期月付","desc":"寬限期間只繳利息","cat":"貸款試算"},{"n":4,"name":"提前還款省息","desc":"提前還款利息節省","cat":"貸款試算"},{"n":5,"name":"二胎房貸額度","desc":"由市值推可貸額度","cat":"貸款試算"},{"n":6,"name":"DTI 貸款負擔率","desc":"月付 / 月收入比","cat":"貸款試算"},{"n":7,"name":"利率變動壓力測試","desc":"升息後新月付","cat":"貸款試算"},{"n":8,"name":"自備款計算","desc":"購屋自備款額度","cat":"貸款試算"},{"n":9,"name":"貸款成數查詢","desc":"標的物可貸成數速查","cat":"貸款試算"},{"n":10,"name":"信貸利率比較","desc":"信貸總成本","cat":"貸款試算"},{"n":11,"name":"修繕貸款試算","desc":"裝修貸月付","cat":"貸款試算"},{"n":12,"name":"還款年數試算","desc":"由月付反推年期","cat":"貸款試算"},{"n":13,"name":"理財型房貸","desc":"按日計息","cat":"貸款試算"},{"n":14,"name":"政策購屋優惠","desc":"青安/新青安貸試算","cat":"貸款試算"},{"n":15,"name":"轉貸節省","desc":"轉貸利息節省","cat":"貸款試算"},{"n":16,"name":"房地合一稅 2.0","desc":"自然人短期持有稅","cat":"稅費試算"},{"n":17,"name":"房屋稅試算","desc":"持有房屋年稅","cat":"稅費試算"},{"n":18,"name":"地價稅試算","desc":"持有土地年稅","cat":"稅費試算"},{"n":19,"name":"土地增值稅","desc":"出售時一次稅","cat":"稅費試算"},{"n":20,"name":"契稅試算","desc":"買賣移轉契稅","cat":"稅費試算"},{"n":21,"name":"印花稅","desc":"不動產買賣印花","cat":"稅費試算"},{"n":22,"name":"贈與稅試算","desc":"贈與不動產稅","cat":"稅費試算"},{"n":23,"name":"遺產稅試算","desc":"遺產基本稅","cat":"稅費試算"},{"n":24,"name":"重購退稅","desc":"換屋退土增稅","cat":"稅費試算"},{"n":25,"name":"自用住宅優惠","desc":"是否符合自用條件","cat":"稅費試算"},{"n":26,"name":"買方仲介費","desc":"買方仲介服務費","cat":"稅費試算"},{"n":27,"name":"賣方仲介費","desc":"賣方仲介服務費","cat":"稅費試算"},{"n":28,"name":"代書費試算","desc":"地政士代辦費用","cat":"稅費試算"},{"n":29,"name":"履約保證費","desc":"成屋履保","cat":"稅費試算"},{"n":30,"name":"登記規費","desc":"地政登記規費","cat":"稅費試算"},{"n":31,"name":"火險地震險","desc":"住宅基本險","cat":"稅費試算"},{"n":32,"name":"銀行設定費","desc":"抵押權設定","cat":"稅費試算"},{"n":33,"name":"鑑價費","desc":"銀行鑑價手續費","cat":"稅費試算"},{"n":34,"name":"購屋總成本","desc":"含稅費總支出","cat":"稅費試算"},{"n":35,"name":"年度總稅負","desc":"自住者年稅試算","cat":"稅費試算"},{"n":36,"name":"坪 → 平方米","desc":"基本換算","cat":"面積換算"},{"n":37,"name":"平方米 → 坪","desc":"基本換算","cat":"面積換算"},{"n":38,"name":"公頃 → 甲","desc":"農地換算","cat":"面積換算"},{"n":39,"name":"甲 → 公頃","desc":"農地換算","cat":"面積換算"},{"n":40,"name":"公設比計算","desc":"由權狀回推","cat":"面積換算"},{"n":41,"name":"主建物面積","desc":"由公設比反推","cat":"面積換算"},{"n":42,"name":"附屬建物比","desc":"陽台雨遮屋簷","cat":"面積換算"},{"n":43,"name":"室內坪 → 權狀","desc":"由室內反推","cat":"面積換算"},{"n":44,"name":"建坪 vs 地坪","desc":"透天與大樓差異","cat":"面積換算"},{"n":45,"name":"日坪 vs 台坪","desc":"日式 / 台式坪","cat":"面積換算"},{"n":46,"name":"租金投報率","desc":"年租金 / 房價","cat":"投資報酬"},{"n":47,"name":"淨投報率","desc":"扣除成本後","cat":"投資報酬"},{"n":48,"name":"還本年限","desc":"幾年回本","cat":"投資報酬"},{"n":49,"name":"房價所得比","desc":"是否負擔得起","cat":"投資報酬"},{"n":50,"name":"租金房價比","desc":"年租 / 房價","cat":"投資報酬"},{"n":51,"name":"每坪單價","desc":"由總價推單價","cat":"投資報酬"},{"n":52,"name":"房價漲幅","desc":"年化報酬率","cat":"投資報酬"},{"n":53,"name":"通膨後實質報酬","desc":"扣物價上漲","cat":"投資報酬"},{"n":54,"name":"自住現金流","desc":"每月實際支出","cat":"投資報酬"},{"n":55,"name":"出租現金流","desc":"月正/負現金流","cat":"投資報酬"},{"n":56,"name":"換屋差額試算","desc":"換屋頭期","cat":"投資報酬"},{"n":57,"name":"預售屋價差","desc":"預售與成屋差","cat":"投資報酬"},{"n":58,"name":"中古屋議價空間","desc":"開價 vs 成交","cat":"投資報酬"},{"n":59,"name":"建商讓利空間","desc":"預售議價","cat":"投資報酬"},{"n":60,"name":"持有成本","desc":"年度持有成本","cat":"投資報酬"},{"n":61,"name":"容積獎勵試算","desc":"獎勵後可建樓地板","cat":"法規限制"},{"n":62,"name":"危老重建獎勵","desc":"危老條例獎勵","cat":"法規限制"},{"n":63,"name":"都更權變試算","desc":"分回坪數估算","cat":"法規限制"},{"n":64,"name":"豪宅判定","desc":"豪宅課稅標準","cat":"法規限制"},{"n":65,"name":"套房定義","desc":"是否屬套房限貸","cat":"法規限制"},{"n":66,"name":"商辦轉住宅","desc":"是否可變更使用","cat":"法規限制"},{"n":67,"name":"山坡地建築限制","desc":"坡度判別","cat":"法規限制"},{"n":68,"name":"海砂屋判別","desc":"氯離子含量","cat":"法規限制"},{"n":69,"name":"輻射屋判別","desc":"年劑量等級","cat":"法規限制"},{"n":70,"name":"凶宅檢核清單","desc":"購屋前檢視","cat":"法規限制"},{"n":71,"name":"押金上限","desc":"住宅租賃押金","cat":"租賃"},{"n":72,"name":"租金訂價建議","desc":"由房價推合理租金","cat":"租賃"},{"n":73,"name":"租金折讓","desc":"長租折扣","cat":"租賃"},{"n":74,"name":"租期日數","desc":"由起訖計算天數","cat":"租賃"},{"n":75,"name":"租賃違約金","desc":"提前解約罰金","cat":"租賃"},{"n":76,"name":"室友分租","desc":"分租比例","cat":"租賃"},{"n":77,"name":"短租收益","desc":"日租轉月推估","cat":"租賃"},{"n":78,"name":"包租代管收益","desc":"包租減成本","cat":"租賃"},{"n":79,"name":"租金所得稅","desc":"年租金課稅","cat":"租賃"},{"n":80,"name":"修繕責任歸屬","desc":"由項目分歸屬","cat":"租賃"},{"n":81,"name":"簽約倒數","desc":"距簽約日天數","cat":"過戶簽約"},{"n":82,"name":"訂金/簽約金","desc":"買賣付款比例","cat":"過戶簽約"},{"n":83,"name":"成交違約金","desc":"違約罰金","cat":"過戶簽約"},{"n":84,"name":"履保金額","desc":"履保案件成本","cat":"過戶簽約"},{"n":85,"name":"預售屋分期","desc":"工程款分期付款","cat":"過戶簽約"},{"n":86,"name":"銀行對保流程","desc":"對保所需文件數","cat":"過戶簽約"},{"n":87,"name":"移轉登記時程","desc":"從契約到產權","cat":"過戶簽約"},{"n":88,"name":"點交檢查項目","desc":"檢查清單分數","cat":"過戶簽約"},{"n":89,"name":"屋況檢查","desc":"基礎瑕疵分數","cat":"過戶簽約"},{"n":90,"name":"設備清點","desc":"由清單項目估值","cat":"過戶簽約"},{"n":91,"name":"屋齡計算","desc":"由建照年算屋齡","cat":"其他"},{"n":92,"name":"折舊年限","desc":"標準折舊","cat":"其他"},{"n":93,"name":"重置成本","desc":"重新興建成本","cat":"其他"},{"n":94,"name":"折舊後價值","desc":"建物估價","cat":"其他"},{"n":95,"name":"購屋自備合理區間","desc":"由收入推合理頭期","cat":"其他"},{"n":96,"name":"管理費合理範圍","desc":"住宅每坪管理費","cat":"其他"},{"n":97,"name":"火險續保倒數","desc":"距續保日數","cat":"其他"},{"n":98,"name":"地段加成","desc":"由區位推估溢價","cat":"其他"},{"n":99,"name":"嫌惡設施扣減","desc":"周邊設施折扣","cat":"其他"},{"n":100,"name":"換屋成本估算","desc":"換屋總成本","cat":"其他"}];
 renderIndustry({ tools: window.TOOLS, slug: 'realestate' });
+</script>
+<div class="lib-float" id="libFloat">
+  <div>
+    <b><em>NT$2,800</em>建築家 CAD 圖庫合輯 PRO</b>
+    <span>4,200+ DWG · 加贈 500 Tools · 7 天退款</span>
+  </div>
+  <a href="../#buy">立即購買</a>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('libFloat');
+  if (!el) return;
+  function update() {
+    el.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
 </script>
 </body></html>

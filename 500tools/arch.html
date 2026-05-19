@@ -490,10 +490,179 @@ a:hover { text-decoration: underline; }
   padding-right: 36px; -webkit-appearance: none; -moz-appearance: none; appearance: none;
 }
 .t-color { padding: 4px; height: 46px; cursor: pointer; }
+
+/* ============== Library promo (added) ============== */
+.lib-top {
+  background: linear-gradient(90deg, #0b1220, #11254a);
+  color: #fef3ec; text-align: center; padding: 9px 14px;
+  font-size: 13px; letter-spacing: .02em;
+}
+.lib-top b { color: #ff7a3d; }
+.lib-top a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+.nav-buy-lib {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 999px;
+  background: #ff7a3d; color: #fff !important; font-weight: 700; font-size: 12.5px;
+  transition: background .18s;
+}
+.nav-buy-lib:hover { background: #e25a17; text-decoration: none !important; }
+.nav-buy-lib::after { content: " →"; }
+
+.lib-promo {
+  max-width: 1080px; margin: 50px auto 30px; padding: 0 22px;
+}
+.lib-promo-card {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px;
+  padding: 44px 44px; border-radius: 24px;
+  background:
+    radial-gradient(700px 350px at 100% 100%, rgba(255,122,61,.22), transparent 60%),
+    linear-gradient(160deg, #0b1730, #050b16);
+  color: #fff;
+  box-shadow: 0 28px 60px rgba(11,18,32,.18);
+}
+.lib-promo-card::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 44px 44px;
+  mask-image: radial-gradient(at 0% 0%, #000, transparent 70%);
+  pointer-events: none;
+}
+.lib-promo-eye {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 13px; border-radius: 999px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+  color: #fdbb91; font-size: 12px; font-weight: 800;
+  letter-spacing: .04em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.lib-promo-card h3 {
+  position: relative;
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(24px, 3vw, 36px); font-weight: 900;
+  line-height: 1.18; color: #fff; margin: 0;
+  letter-spacing: -.008em;
+}
+.lib-promo-card h3 .hl { color: #ff7a3d; }
+.lib-promo-card p {
+  position: relative;
+  margin: 14px 0 0; color: #c0cbdc; font-size: 15.5px; line-height: 1.7;
+}
+.lib-promo-meta {
+  position: relative;
+  display: flex; flex-wrap: wrap; gap: 16px;
+  margin: 18px 0;
+}
+.lib-promo-meta div {
+  display: inline-flex; gap: 8px; align-items: baseline;
+  color: #e7eef9; font-size: 13.5px;
+}
+.lib-promo-meta b { color: #fff; font-family: "Noto Serif TC", serif; font-size: 19px; }
+.lib-promo-cta {
+  position: relative;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.btn-library-buy {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 14px 26px; border-radius: 999px;
+  background: linear-gradient(180deg, #ff8c52, #ff7a3d);
+  color: #fff; font-weight: 800; font-size: 15px;
+  box-shadow: 0 16px 30px -10px rgba(226, 90, 23, 0.55);
+  transition: all .18s ease;
+}
+.btn-library-buy:hover { background: linear-gradient(180deg, #ff7a3d, #e25a17); text-decoration: none; transform: translateY(-1px); }
+.btn-library-buy::after { content: " →"; }
+.btn-library-ghost {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 13px 22px; border-radius: 999px;
+  background: rgba(255,255,255,.05); color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+  font-weight: 700; font-size: 14.5px;
+  transition: all .18s ease;
+}
+.btn-library-ghost:hover { background: rgba(255,255,255,.1); text-decoration: none; }
+.btn-library-ghost::after { content: " ›"; }
+.lib-promo-price {
+  position: relative;
+  display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px;
+}
+.lib-promo-price .now {
+  font-family: "Noto Serif TC", serif; font-size: 38px;
+  line-height: 1; color: #fff; font-weight: 900;
+}
+.lib-promo-price .now em {
+  font-style: normal; font-size: 18px;
+  color: #ff7a3d; margin-right: 4px;
+  font-family: "Inter", sans-serif; font-weight: 800;
+}
+.lib-promo-price .was { color: #8aa0c8; text-decoration: line-through; font-size: 16px; }
+.lib-promo-price .save {
+  padding: 3px 8px; background: #ff7a3d; color: #fff;
+  font-size: 11.5px; font-weight: 800; border-radius: 5px;
+}
+.lib-promo-images {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.lib-promo-images img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  background: #0a142a; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 12px 24px rgba(0,0,0,.3);
+}
+
+@media (max-width: 900px) {
+  .lib-promo-card { grid-template-columns: 1fr; padding: 30px 24px; }
+  .lib-promo-images { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 500px) {
+  .lib-promo-card { padding: 26px 20px; }
+  .lib-promo-cta { width: 100%; }
+  .btn-library-buy, .btn-library-ghost { flex: 1; justify-content: center; }
+}
+
+/* Floating sticky CTA */
+.lib-float {
+  position: fixed; z-index: 90;
+  left: 50%; bottom: 16px;
+  transform: translate(-50%, 20px);
+  width: min(620px, calc(100% - 24px));
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 12px;
+  padding: 10px 12px 10px 18px;
+  border-radius: 14px;
+  background: rgba(11,18,32,.94);
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  backdrop-filter: blur(14px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.lib-float.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.lib-float b { display: block; line-height: 1.3; font-size: 14px; }
+.lib-float b em { font-style: normal; color: #ff7a3d; font-family: "Noto Serif TC", serif; font-size: 17px; margin-right: 4px; }
+.lib-float span { color: #b6c5e4; font-size: 12px; }
+.lib-float a {
+  display: inline-flex; align-items: center;
+  padding: 10px 18px; border-radius: 10px;
+  background: #ff7a3d; color: #fff; font-weight: 800; font-size: 14px;
+  white-space: nowrap;
+}
+.lib-float a:hover { background: #e25a17; text-decoration: none; }
+
+@media (max-width: 600px) {
+  .lib-float { grid-template-columns: 1fr; padding: 12px; }
+  .lib-float a { width: 100%; justify-content: center; }
+}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0268893833921284" crossorigin="anonymous"></script>
 </head>
 <body class="theme-arch">
+<div class="lib-top">免費工具 · <b>建築家 CAD 圖庫 NT$2,800</b> 一次買斷 4,200+ DWG · <a href="../">前往圖庫 →</a></div>
 <nav class="nav"><div class="nav-inner">
   <a href="index.html" class="nav-brand">🛠 500 Tools</a>
   <div class="nav-links">
@@ -502,6 +671,7 @@ a:hover { text-decoration: underline; }
     <a href="realestate.html">房地產</a>
     <a href="landscape.html">景觀園藝</a>
     <a href="mep.html">機電水電</a>
+    <a class="nav-buy-lib" href="../">取得 CAD 圖庫</a>
   </div>
 </div></nav>
 
@@ -516,6 +686,36 @@ a:hover { text-decoration: underline; }
 
 <div class="cats" id="cats" role="tablist"></div>
 <main class="tools-grid" id="tools"></main>
+<section class="lib-promo">
+  <div class="lib-promo-card">
+    <div>
+      <span class="lib-promo-eye">▼ 給專業建築師的 18 年累積</span>
+      <h3>用完工具，把整套 <span class="hl">4,200+ DWG 圖庫</span><br>帶回事務所。</h3>
+      <p>把容積率、結構、節點計算完，下一步就是把 4,200+ DWG 圖庫帶回家。立面、剖面、牆身、樓梯、結構詳圖、門窗五金、衛浴廚具 — 全部依台灣建築工作流整理好。下班前付款，下班前就能交圖。</p>
+      <div class="lib-promo-meta">
+        <div><b>4,200+</b><span>DWG / DXF</span></div>
+        <div><b>1,842★</b><span>事務所 4.9 評分</span></div>
+        <div><b>30 秒</b><span>寄送下載連結</span></div>
+        <div><b>7 天</b><span>不滿意退款</span></div>
+      </div>
+      <div class="lib-promo-price">
+        <div class="now"><em>NT$</em>2,800</div>
+        <span class="was">NT$ 4,200</span>
+        <span class="save">省 33%</span>
+      </div>
+      <div class="lib-promo-cta">
+        <a href="../#buy" class="btn-library-buy">立即購買圖庫</a>
+        <a href="../#gallery" class="btn-library-ghost">先看 36 張圖例</a>
+      </div>
+    </div>
+    <div class="lib-promo-images" aria-hidden="true">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/a2/a2-1.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b9/sshot-3.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b3/sshot-11.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b7-1/sshot-5.jpg" alt="">
+    </div>
+  </div>
+</section>
 
 <div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-0268893833921284" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
 
@@ -586,5 +786,23 @@ a:hover { text-decoration: underline; }
 <script>
 window.TOOLS = [{"n":1,"name":"坪 ↔ 平方公尺","desc":"台灣最常用的面積單位即時換算。","cat":"坪數面積"},{"n":2,"name":"坪 ↔ 平方呎","desc":"中港台與美規面積單位互轉。","cat":"坪數面積"},{"n":3,"name":"矩形面積計算","desc":"輸入長寬,同時得出 m² 與坪數。","cat":"坪數面積"},{"n":4,"name":"圓形面積計算","desc":"輸入半徑,算出圓形地坪面積。","cat":"坪數面積"},{"n":5,"name":"三角形面積計算","desc":"底 × 高 ÷ 2,直接顯示坪數。","cat":"坪數面積"},{"n":6,"name":"梯形面積計算","desc":"上底 + 下底 × 高 ÷ 2,基地估算常用。","cat":"坪數面積"},{"n":7,"name":"矩形體積計算","desc":"長寬高三維度,瞬間算體積。","cat":"坪數面積"},{"n":8,"name":"圓柱體積計算","desc":"水塔、圓柱、桶槽容量必備。","cat":"坪數面積"},{"n":9,"name":"公頃 ↔ 甲","desc":"台灣土地買賣常見台制單位。","cat":"坪數面積"},{"n":10,"name":"才 ↔ 立方公尺","desc":"木材與管材常用台制體積換算。","cat":"坪數面積"},{"n":11,"name":"容積率計算","desc":"基地面積 × 容積率,可建總樓地板。","cat":"建築法規"},{"n":12,"name":"建蔽率計算","desc":"建蔽率 × 基地面積 = 一樓最大可建。","cat":"建築法規"},{"n":13,"name":"容積率反推坪數","desc":"已知坪數,反推所需基地面積。","cat":"建築法規"},{"n":14,"name":"法定停車位估算","desc":"住宅每戶或樓地板面積換算停車數。","cat":"建築法規"},{"n":15,"name":"開放空間獎勵","desc":"留設開放空間可獲得容積獎勵。","cat":"建築法規"},{"n":16,"name":"危老重建容獎","desc":"危險老屋重建可獲容積獎勵估算。","cat":"建築法規"},{"n":17,"name":"樓高 / 樓層數估算","desc":"建築物總高度推算可能樓層。","cat":"建築法規"},{"n":18,"name":"建築線退縮計算","desc":"前院後院側院深度估算建築線。","cat":"建築法規"},{"n":19,"name":"無障礙坡道計算","desc":"輸入高低差,算合規坡道長度。","cat":"建築法規"},{"n":20,"name":"建造執照文件清單","desc":"申請建照所需文件勾選追蹤。","cat":"建築法規"},{"n":21,"name":"使用執照申請清單","desc":"申請使照前的必備項目。","cat":"建築法規"},{"n":22,"name":"公安申報項目","desc":"建築物公共安全檢查申報追蹤。","cat":"建築法規"},{"n":23,"name":"竣工驗收清單","desc":"工程結案前驗收項目。","cat":"建築法規"},{"n":24,"name":"建築技術規則索引","desc":"重要條文章節速查參考。","cat":"建築法規"},{"n":25,"name":"使用分區管制要點","desc":"住、商、工各分區基本管制速查。","cat":"建築法規"},{"n":26,"name":"簡支梁均佈載重彎矩","desc":"M = wL²/8,基本梁柱設計。","cat":"結構計算"},{"n":27,"name":"簡支梁中央集中載重","desc":"M = PL/4,集中載重設計。","cat":"結構計算"},{"n":28,"name":"懸臂梁端點載重","desc":"M = PL,懸臂結構基本算式。","cat":"結構計算"},{"n":29,"name":"懸臂梁均佈載重","desc":"M = wL²/2,懸臂均佈彎矩。","cat":"結構計算"},{"n":30,"name":"矩形截面慣性矩","desc":"I = bh³/12,矩形梁慣性矩。","cat":"結構計算"},{"n":31,"name":"圓形截面慣性矩","desc":"I = πD⁴/64,圓柱與管慣性矩。","cat":"結構計算"},{"n":32,"name":"簡支梁中央撓度","desc":"δ = PL³/(48EI),撓度估算。","cat":"結構計算"},{"n":33,"name":"軸向應力計算","desc":"σ = P/A,壓桿與拉桿基本算式。","cat":"結構計算"},{"n":34,"name":"剪應力計算","desc":"τ = V/A,剪力分布。","cat":"結構計算"},{"n":35,"name":"彎曲應力計算","desc":"σ = M/S,梁纖維應力。","cat":"結構計算"},{"n":36,"name":"應變計算","desc":"ε = ΔL/L,變形率。","cat":"結構計算"},{"n":37,"name":"Hooke 定律","desc":"σ = E·ε,彈性範圍應力。","cat":"結構計算"},{"n":38,"name":"Euler 挫屈荷重","desc":"P_cr = π²EI/L²,壓桿臨界荷重。","cat":"結構計算"},{"n":39,"name":"H 型鋼規格表","desc":"常用 H 型鋼斷面性質速查。","cat":"結構計算"},{"n":40,"name":"鋼材彈性模數查詢","desc":"各種建材楊氏係數參考。","cat":"結構計算"},{"n":41,"name":"鋼筋每米重量","desc":"輸入號數,即顯示每米重量。","cat":"鋼筋混凝土"},{"n":42,"name":"鋼筋總重量","desc":"輸入長度與根數,算出鋼筋總重。","cat":"鋼筋混凝土"},{"n":43,"name":"鋼筋搭接長度","desc":"36~48 倍直徑,設計搭接區長度。","cat":"鋼筋混凝土"},{"n":44,"name":"鋼筋彎鉤長度","desc":"標準 90°/135°/180° 彎鉤延伸。","cat":"鋼筋混凝土"},{"n":45,"name":"鋼筋規格速查","desc":"D10~D32 完整規格對照表。","cat":"鋼筋混凝土"},{"n":46,"name":"主筋間距檢核","desc":"輸入梁寬與主筋根數,算間距。","cat":"鋼筋混凝土"},{"n":47,"name":"鋼筋保護層查詢","desc":"各部位最小混凝土保護層厚度。","cat":"鋼筋混凝土"},{"n":48,"name":"鋼筋面積換算","desc":"已知總面積反推鋼筋根數。","cat":"鋼筋混凝土"},{"n":49,"name":"鋼筋識別與標示","desc":"國產鋼筋表面符號識別。","cat":"鋼筋混凝土"},{"n":50,"name":"混凝土體積計算 (梁/柱)","desc":"輸入尺寸,算混凝土用量。","cat":"鋼筋混凝土"},{"n":51,"name":"主動土壓力 Ka","desc":"Rankine 主動土壓力係數。","cat":"大地工程"},{"n":52,"name":"被動土壓力 Kp","desc":"Rankine 被動土壓力係數。","cat":"大地工程"},{"n":53,"name":"土壓力分布","desc":"擋土結構底部土壓力大小。","cat":"大地工程"},{"n":54,"name":"地耐力查表 (SPT N)","desc":"標貫試驗 N 值對照土壤承載力。","cat":"大地工程"},{"n":55,"name":"土壤分類查詢","desc":"USCS 統一土壤分類速查。","cat":"大地工程"},{"n":56,"name":"基礎面積計算","desc":"由柱載重與地耐力推算基礎尺寸。","cat":"大地工程"},{"n":57,"name":"沉陷量初估","desc":"彈性壓縮估算公式。","cat":"大地工程"},{"n":58,"name":"邊坡安全係數","desc":"無限長邊坡簡化分析。","cat":"大地工程"},{"n":59,"name":"水平樁長估算","desc":"由載重與地質粗估摩擦樁長。","cat":"大地工程"},{"n":60,"name":"地下水位影響","desc":"水位降低後有效應力增加估算。","cat":"大地工程"},{"n":61,"name":"工程造價估算","desc":"坪數 × 每坪單價,估總造價。","cat":"預算估價"},{"n":62,"name":"工程款分期計算","desc":"依進度比例分配付款金額。","cat":"預算估價"},{"n":63,"name":"工程進度百分比","desc":"已完成金額對比總價。","cat":"預算估價"},{"n":64,"name":"變更追加比例","desc":"變更金額與原契約比例。","cat":"預算估價"},{"n":65,"name":"設計監造費估算","desc":"傳統公會費率簡化版。","cat":"預算估價"},{"n":66,"name":"物價指數調整","desc":"按 CPI / 營造工程指數還原金額。","cat":"預算估價"},{"n":67,"name":"營業稅計算","desc":"工程費用含稅 / 未稅互算。","cat":"預算估價"},{"n":68,"name":"預算執行率","desc":"已動支金額 vs 編列預算。","cat":"預算估價"},{"n":69,"name":"工程保固金計算","desc":"通常為契約金額之 5~10%。","cat":"預算估價"},{"n":70,"name":"安全衛生人員費","desc":"職安人員費約 1~2% 工程款。","cat":"預算估價"},{"n":71,"name":"公尺 ↔ 英呎","desc":"國際工程單位互換。","cat":"單位換算"},{"n":72,"name":"公分 ↔ 英吋","desc":"小尺寸國際換算。","cat":"單位換算"},{"n":73,"name":"公斤 ↔ 磅","desc":"建材重量單位互換。","cat":"單位換算"},{"n":74,"name":"MPa ↔ kgf/cm²","desc":"混凝土強度單位互換。","cat":"單位換算"},{"n":75,"name":"MPa ↔ psi","desc":"美規 vs SI 應力單位。","cat":"單位換算"},{"n":76,"name":"kPa ↔ kgf/m²","desc":"地耐力與土壓力換算。","cat":"單位換算"},{"n":77,"name":"kN ↔ tonf","desc":"力與重量單位互換。","cat":"單位換算"},{"n":78,"name":"kN/m² ↔ tonf/m²","desc":"面積壓力換算。","cat":"單位換算"},{"n":79,"name":"°C ↔ °F","desc":"溫度單位互換。","cat":"單位換算"},{"n":80,"name":"角度 ↔ 弧度","desc":"度與弧度互換。","cat":"單位換算"},{"n":81,"name":"綠覆率計算","desc":"綠地面積佔基地百分比。","cat":"永續環境"},{"n":82,"name":"透水率計算","desc":"基地透水鋪面佔比。","cat":"永續環境"},{"n":83,"name":"雨水撲滿容量","desc":"集水面積 × 雨量,估水量。","cat":"永續環境"},{"n":84,"name":"太陽能板面積估算","desc":"預期發電量反推板面積。","cat":"永續環境"},{"n":85,"name":"建材含碳量估算","desc":"按建材種類粗估碳排放。","cat":"永續環境"},{"n":86,"name":"隔熱效率估算","desc":"U 值換算 R 值。","cat":"永續環境"},{"n":87,"name":"日照影響估算","desc":"建築物南向採光時段參考。","cat":"永續環境"},{"n":88,"name":"風力係數查詢","desc":"建築設計風力係數參考表。","cat":"永續環境"},{"n":89,"name":"綠建築 EEWH 九大指標","desc":"台灣綠建築標章九大評估面向。","cat":"永續環境"},{"n":90,"name":"綠建築 EEWH 自評","desc":"九大指標自我評估清單。","cat":"永續環境"},{"n":91,"name":"工程數量計算","desc":"由體積與單價算工料費用。","cat":"計算工具"},{"n":92,"name":"工期天數計算","desc":"輸入起訖日,自動算工作天。","cat":"計算工具"},{"n":93,"name":"連續方程式 (流量)","desc":"Q = A·V,管路流量。","cat":"計算工具"},{"n":94,"name":"水力直徑","desc":"非圓形管路等效直徑。","cat":"計算工具"},{"n":95,"name":"地震分區查詢","desc":"台灣建築物耐震設計分區。","cat":"計算工具"},{"n":96,"name":"反應譜參數","desc":"建築耐震設計反應譜計算。","cat":"計算工具"},{"n":97,"name":"梁柱用鋼量估算","desc":"每平米樓地板鋼筋用量 (kg/m²)。","cat":"計算工具"},{"n":98,"name":"標準鈎長度速查","desc":"D10~D32 鋼筋彎鉤標準長度。","cat":"計算工具"},{"n":99,"name":"模板需求量","desc":"以體積反推模板面積估算。","cat":"計算工具"},{"n":100,"name":"竣工結算清單","desc":"工程驗收結案項目逐項勾選。","cat":"計算工具"}];
 renderIndustry({ tools: window.TOOLS, slug: 'arch' });
+</script>
+<div class="lib-float" id="libFloat">
+  <div>
+    <b><em>NT$2,800</em>建築家 CAD 圖庫合輯 PRO</b>
+    <span>4,200+ DWG · 加贈 500 Tools · 7 天退款</span>
+  </div>
+  <a href="../#buy">立即購買</a>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('libFloat');
+  if (!el) return;
+  function update() {
+    el.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
 </script>
 </body></html>

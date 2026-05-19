@@ -490,10 +490,179 @@ a:hover { text-decoration: underline; }
   padding-right: 36px; -webkit-appearance: none; -moz-appearance: none; appearance: none;
 }
 .t-color { padding: 4px; height: 46px; cursor: pointer; }
+
+/* ============== Library promo (added) ============== */
+.lib-top {
+  background: linear-gradient(90deg, #0b1220, #11254a);
+  color: #fef3ec; text-align: center; padding: 9px 14px;
+  font-size: 13px; letter-spacing: .02em;
+}
+.lib-top b { color: #ff7a3d; }
+.lib-top a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+.nav-buy-lib {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 999px;
+  background: #ff7a3d; color: #fff !important; font-weight: 700; font-size: 12.5px;
+  transition: background .18s;
+}
+.nav-buy-lib:hover { background: #e25a17; text-decoration: none !important; }
+.nav-buy-lib::after { content: " →"; }
+
+.lib-promo {
+  max-width: 1080px; margin: 50px auto 30px; padding: 0 22px;
+}
+.lib-promo-card {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px;
+  padding: 44px 44px; border-radius: 24px;
+  background:
+    radial-gradient(700px 350px at 100% 100%, rgba(255,122,61,.22), transparent 60%),
+    linear-gradient(160deg, #0b1730, #050b16);
+  color: #fff;
+  box-shadow: 0 28px 60px rgba(11,18,32,.18);
+}
+.lib-promo-card::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 44px 44px;
+  mask-image: radial-gradient(at 0% 0%, #000, transparent 70%);
+  pointer-events: none;
+}
+.lib-promo-eye {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 13px; border-radius: 999px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+  color: #fdbb91; font-size: 12px; font-weight: 800;
+  letter-spacing: .04em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.lib-promo-card h3 {
+  position: relative;
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(24px, 3vw, 36px); font-weight: 900;
+  line-height: 1.18; color: #fff; margin: 0;
+  letter-spacing: -.008em;
+}
+.lib-promo-card h3 .hl { color: #ff7a3d; }
+.lib-promo-card p {
+  position: relative;
+  margin: 14px 0 0; color: #c0cbdc; font-size: 15.5px; line-height: 1.7;
+}
+.lib-promo-meta {
+  position: relative;
+  display: flex; flex-wrap: wrap; gap: 16px;
+  margin: 18px 0;
+}
+.lib-promo-meta div {
+  display: inline-flex; gap: 8px; align-items: baseline;
+  color: #e7eef9; font-size: 13.5px;
+}
+.lib-promo-meta b { color: #fff; font-family: "Noto Serif TC", serif; font-size: 19px; }
+.lib-promo-cta {
+  position: relative;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.btn-library-buy {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 14px 26px; border-radius: 999px;
+  background: linear-gradient(180deg, #ff8c52, #ff7a3d);
+  color: #fff; font-weight: 800; font-size: 15px;
+  box-shadow: 0 16px 30px -10px rgba(226, 90, 23, 0.55);
+  transition: all .18s ease;
+}
+.btn-library-buy:hover { background: linear-gradient(180deg, #ff7a3d, #e25a17); text-decoration: none; transform: translateY(-1px); }
+.btn-library-buy::after { content: " →"; }
+.btn-library-ghost {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 13px 22px; border-radius: 999px;
+  background: rgba(255,255,255,.05); color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+  font-weight: 700; font-size: 14.5px;
+  transition: all .18s ease;
+}
+.btn-library-ghost:hover { background: rgba(255,255,255,.1); text-decoration: none; }
+.btn-library-ghost::after { content: " ›"; }
+.lib-promo-price {
+  position: relative;
+  display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px;
+}
+.lib-promo-price .now {
+  font-family: "Noto Serif TC", serif; font-size: 38px;
+  line-height: 1; color: #fff; font-weight: 900;
+}
+.lib-promo-price .now em {
+  font-style: normal; font-size: 18px;
+  color: #ff7a3d; margin-right: 4px;
+  font-family: "Inter", sans-serif; font-weight: 800;
+}
+.lib-promo-price .was { color: #8aa0c8; text-decoration: line-through; font-size: 16px; }
+.lib-promo-price .save {
+  padding: 3px 8px; background: #ff7a3d; color: #fff;
+  font-size: 11.5px; font-weight: 800; border-radius: 5px;
+}
+.lib-promo-images {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.lib-promo-images img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  background: #0a142a; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 12px 24px rgba(0,0,0,.3);
+}
+
+@media (max-width: 900px) {
+  .lib-promo-card { grid-template-columns: 1fr; padding: 30px 24px; }
+  .lib-promo-images { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 500px) {
+  .lib-promo-card { padding: 26px 20px; }
+  .lib-promo-cta { width: 100%; }
+  .btn-library-buy, .btn-library-ghost { flex: 1; justify-content: center; }
+}
+
+/* Floating sticky CTA */
+.lib-float {
+  position: fixed; z-index: 90;
+  left: 50%; bottom: 16px;
+  transform: translate(-50%, 20px);
+  width: min(620px, calc(100% - 24px));
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 12px;
+  padding: 10px 12px 10px 18px;
+  border-radius: 14px;
+  background: rgba(11,18,32,.94);
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  backdrop-filter: blur(14px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.lib-float.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.lib-float b { display: block; line-height: 1.3; font-size: 14px; }
+.lib-float b em { font-style: normal; color: #ff7a3d; font-family: "Noto Serif TC", serif; font-size: 17px; margin-right: 4px; }
+.lib-float span { color: #b6c5e4; font-size: 12px; }
+.lib-float a {
+  display: inline-flex; align-items: center;
+  padding: 10px 18px; border-radius: 10px;
+  background: #ff7a3d; color: #fff; font-weight: 800; font-size: 14px;
+  white-space: nowrap;
+}
+.lib-float a:hover { background: #e25a17; text-decoration: none; }
+
+@media (max-width: 600px) {
+  .lib-float { grid-template-columns: 1fr; padding: 12px; }
+  .lib-float a { width: 100%; justify-content: center; }
+}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0268893833921284" crossorigin="anonymous"></script>
 </head>
 <body class="theme-interior">
+<div class="lib-top">免費工具 · <b>建築家 CAD 圖庫 NT$2,800</b> 一次買斷 4,200+ DWG · <a href="../">前往圖庫 →</a></div>
 <nav class="nav"><div class="nav-inner">
   <a href="index.html" class="nav-brand">🛠 500 Tools</a>
   <div class="nav-links">
@@ -502,6 +671,7 @@ a:hover { text-decoration: underline; }
     <a href="realestate.html">房地產</a>
     <a href="landscape.html">景觀園藝</a>
     <a href="mep.html">機電水電</a>
+    <a class="nav-buy-lib" href="../">取得 CAD 圖庫</a>
   </div>
 </div></nav>
 
@@ -516,6 +686,36 @@ a:hover { text-decoration: underline; }
 
 <div class="cats" id="cats" role="tablist"></div>
 <main class="tools-grid" id="tools"></main>
+<section class="lib-promo">
+  <div class="lib-promo-card">
+    <div>
+      <span class="lib-promo-eye">▼ 給室內設計師的 18 年累積</span>
+      <h3>用完工具，把整套 <span class="hl">4,200+ DWG 圖庫</span><br>帶回事務所。</h3>
+      <p>算完坪數、配色、預算，下一步就是把櫃體立面與廚衛配置 DWG 圖庫帶回家。立面、剖面、牆身、樓梯、結構詳圖、門窗五金、衛浴廚具 — 全部依台灣建築工作流整理好。下班前付款，下班前就能交圖。</p>
+      <div class="lib-promo-meta">
+        <div><b>4,200+</b><span>DWG / DXF</span></div>
+        <div><b>1,842★</b><span>事務所 4.9 評分</span></div>
+        <div><b>30 秒</b><span>寄送下載連結</span></div>
+        <div><b>7 天</b><span>不滿意退款</span></div>
+      </div>
+      <div class="lib-promo-price">
+        <div class="now"><em>NT$</em>2,800</div>
+        <span class="was">NT$ 4,200</span>
+        <span class="save">省 33%</span>
+      </div>
+      <div class="lib-promo-cta">
+        <a href="../#buy" class="btn-library-buy">立即購買圖庫</a>
+        <a href="../#gallery" class="btn-library-ghost">先看 36 張圖例</a>
+      </div>
+    </div>
+    <div class="lib-promo-images" aria-hidden="true">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/a2/a2-1.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b9/sshot-3.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b3/sshot-11.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b7-1/sshot-5.jpg" alt="">
+    </div>
+  </div>
+</section>
 
 <div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-0268893833921284" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
 
@@ -586,5 +786,23 @@ a:hover { text-decoration: underline; }
 <script>
 window.TOOLS = [{"n":1,"name":"坪數轉平方米","desc":"設計案最常用單位換算","cat":"面積換算"},{"n":2,"name":"平方米轉坪","desc":"反向換算","cat":"面積換算"},{"n":3,"name":"室內坪 vs 權狀","desc":"扣除公設估算","cat":"面積換算"},{"n":4,"name":"房間長方形面積","desc":"由邊長算面積與坪","cat":"面積換算"},{"n":5,"name":"L 型空間面積","desc":"L 型房型面積概算","cat":"面積換算"},{"n":6,"name":"油漆用量(牆面)","desc":"乳膠漆桶數估算","cat":"材料估算"},{"n":7,"name":"天花板油漆","desc":"天花塗料用量","cat":"材料估算"},{"n":8,"name":"地板磁磚片數","desc":"地磚數量估算","cat":"材料估算"},{"n":9,"name":"壁磚片數","desc":"廚衛壁磚估算","cat":"材料估算"},{"n":10,"name":"木地板用量","desc":"超耐磨/實木地板","cat":"材料估算"},{"n":11,"name":"壁紙用量","desc":"壁紙捲數估算","cat":"材料估算"},{"n":12,"name":"窗簾尺寸推薦","desc":"由窗框估窗簾用布","cat":"材料估算"},{"n":13,"name":"踢腳板長度","desc":"踢腳板用料","cat":"材料估算"},{"n":14,"name":"櫃體板材計算","desc":"系統櫃板材片數","cat":"材料估算"},{"n":15,"name":"矽利康用量","desc":"接縫矽利康支數","cat":"材料估算"},{"n":16,"name":"色彩 HEX → RGB","desc":"HEX 轉 RGB","cat":"色彩工具"},{"n":17,"name":"互補色查詢","desc":"色相 H 互補色","cat":"色彩工具"},{"n":18,"name":"類比色組合","desc":"相鄰色相 ±30°","cat":"色彩工具"},{"n":19,"name":"色彩亮度","desc":"從 RGB 算亮度","cat":"色彩工具"},{"n":20,"name":"文字對比度","desc":"WCAG 對比度比例","cat":"色彩工具"},{"n":21,"name":"流明計算(房間)","desc":"由坪數推光通量","cat":"燈光"},{"n":22,"name":"燈具瓦數","desc":"由流明回推 LED 瓦數","cat":"燈光"},{"n":23,"name":"色溫推薦","desc":"場所適合色溫","cat":"燈光"},{"n":24,"name":"吊燈下沿高度","desc":"餐桌吊燈安裝建議","cat":"燈光"},{"n":25,"name":"嵌燈間距","desc":"間距均勻分布","cat":"燈光"},{"n":26,"name":"沙發距牆","desc":"沙發後距牆建議","cat":"家具配置"},{"n":27,"name":"電視距離","desc":"觀看距離建議","cat":"家具配置"},{"n":28,"name":"電視中心高度","desc":"沙發坐姿視線高度","cat":"家具配置"},{"n":29,"name":"餐桌尺寸建議","desc":"由人數推桌長","cat":"家具配置"},{"n":30,"name":"餐桌椅距牆","desc":"拉椅子需要的距離","cat":"家具配置"},{"n":31,"name":"床距牆","desc":"雙人床周邊空間","cat":"家具配置"},{"n":32,"name":"床尺寸對照","desc":"標準床對應尺寸","cat":"家具配置"},{"n":33,"name":"衣櫃深度","desc":"衣櫃內部尺寸","cat":"家具配置"},{"n":34,"name":"鞋櫃容量","desc":"由家庭成員估鞋格數","cat":"家具配置"},{"n":35,"name":"工作椅高度","desc":"由身高推椅高","cat":"家具配置"},{"n":36,"name":"電器尺寸建議","desc":"冰箱對應人數","cat":"家具配置"},{"n":37,"name":"廚房工作三角","desc":"洗 → 切 → 煮 動線","cat":"家具配置"},{"n":38,"name":"玄關尺寸","desc":"建議玄關大小","cat":"動線"},{"n":39,"name":"走道寬度","desc":"主要 / 次要走道","cat":"動線"},{"n":40,"name":"門洞寬度","desc":"室內門尺寸","cat":"動線"},{"n":41,"name":"裝修預算配比","desc":"基本工程占比建議","cat":"預算管理"},{"n":42,"name":"設計費比例","desc":"由案件規模推設計費","cat":"預算管理"},{"n":43,"name":"含稅報價","desc":"未稅 → 含稅 5%","cat":"預算管理"},{"n":44,"name":"分期付款","desc":"裝修分期款","cat":"預算管理"},{"n":45,"name":"管理費佔比","desc":"統包管理費","cat":"預算管理"},{"n":46,"name":"風水座向速查","desc":"由生年算命卦","cat":"風水"},{"n":47,"name":"文公尺吉數","desc":"魯班尺判斷凶吉","cat":"風水"},{"n":48,"name":"安神位高度","desc":"神桌高度建議","cat":"風水"},{"n":49,"name":"招財方位","desc":"流年五行方位速查","cat":"風水"},{"n":50,"name":"風水忌諱檢核","desc":"床位選擇判斷","cat":"風水"},{"n":51,"name":"隔音 STC 對照","desc":"建材組合 STC 速查","cat":"環境"},{"n":52,"name":"通風換氣率","desc":"室內換氣量","cat":"環境"},{"n":53,"name":"採光面積比","desc":"窗 / 樓地板比","cat":"環境"},{"n":54,"name":"甲醛濃度標準","desc":"室內空氣品質判定","cat":"環境"},{"n":55,"name":"室內溫濕度建議","desc":"舒適範圍對照","cat":"環境"},{"n":56,"name":"日照時數估算","desc":"窗戶日照計算","cat":"環境"},{"n":57,"name":"PM2.5 濃度等級","desc":"空氣品質判定","cat":"環境"},{"n":58,"name":"二氧化碳濃度","desc":"室內 CO2 濃度","cat":"環境"},{"n":59,"name":"噪音 dB 對照","desc":"分貝感受對照","cat":"環境"},{"n":60,"name":"螺絲扭力對照","desc":"組裝家具扭力建議","cat":"安裝"},{"n":61,"name":"小家具坪效","desc":"家具空間佔比","cat":"小坪數"},{"n":62,"name":"開窗面積比","desc":"開窗最低面積","cat":"小坪數"},{"n":63,"name":"夾層淨高","desc":"是否可作夾層","cat":"小坪數"},{"n":64,"name":"床上方淨高","desc":"夾層床上方安全高度","cat":"小坪數"},{"n":65,"name":"上下舖距","desc":"安全淨高","cat":"小坪數"},{"n":66,"name":"電視適合尺寸","desc":"由距離推大小","cat":"小坪數"},{"n":67,"name":"折疊餐桌規劃","desc":"折疊桌空間估算","cat":"小坪數"},{"n":68,"name":"延伸沙發深度","desc":"沙發床折疊空間","cat":"小坪數"},{"n":69,"name":"收納櫃容積","desc":"櫃體可收物量","cat":"小坪數"},{"n":70,"name":"陽台外推風險","desc":"是否屬違建警示","cat":"小坪數"},{"n":71,"name":"窗簾盒尺寸","desc":"窗簾盒寬度與深度","cat":"細部尺寸"},{"n":72,"name":"踢腳線高度","desc":"踢腳板建議","cat":"細部尺寸"},{"n":73,"name":"層板承重","desc":"木層板厚度建議","cat":"細部尺寸"},{"n":74,"name":"洗手台高度","desc":"由身高推台面高","cat":"細部尺寸"},{"n":75,"name":"鏡子高度","desc":"浴室鏡子建議","cat":"細部尺寸"},{"n":76,"name":"馬桶距牆","desc":"馬桶旁淨距","cat":"細部尺寸"},{"n":77,"name":"淋浴間尺寸","desc":"獨立淋浴最小","cat":"細部尺寸"},{"n":78,"name":"浴缸尺寸推薦","desc":"由身高推浴缸長度","cat":"細部尺寸"},{"n":79,"name":"開關插座高度","desc":"電工高度建議","cat":"細部尺寸"},{"n":80,"name":"門框尺寸","desc":"標準門框預留","cat":"細部尺寸"},{"n":81,"name":"提案頁數估算","desc":"由設計階段估提案頁","cat":"接案"},{"n":82,"name":"設計時程估算","desc":"由坪數估設計時間","cat":"接案"},{"n":83,"name":"施工排程","desc":"主要工種佔比","cat":"接案"},{"n":84,"name":"客戶報酬率","desc":"案件毛利","cat":"接案"},{"n":85,"name":"設計師時薪","desc":"由收入推時薪","cat":"接案"},{"n":86,"name":"設計案毛利","desc":"設計費 - 直接成本","cat":"接案"},{"n":87,"name":"裝修保固期","desc":"工項保固對照","cat":"接案"},{"n":88,"name":"延宕罰款","desc":"延後交屋違約金","cat":"接案"},{"n":89,"name":"驗收清單分數","desc":"竣工驗收評分","cat":"接案"},{"n":90,"name":"監造費試算","desc":"按工程款比例","cat":"接案"},{"n":91,"name":"報價含稅折讓","desc":"折扣後含稅金額","cat":"接案"},{"n":92,"name":"進度款換算坪","desc":"坪單價回推","cat":"接案"},{"n":93,"name":"工地清運費","desc":"裝修廢棄物清運","cat":"接案"},{"n":94,"name":"進材料保險","desc":"工程險基本保額","cat":"接案"},{"n":95,"name":"設計師退場費","desc":"提前解約違約金","cat":"接案"},{"n":96,"name":"驗收尾款比例","desc":"竣工驗收後尾款","cat":"接案"},{"n":97,"name":"複合材積","desc":"異形角材材積","cat":"細部尺寸"},{"n":98,"name":"系統櫃尺寸計價","desc":"系統板材尺價試算","cat":"預算管理"},{"n":99,"name":"屋齡折舊","desc":"住宅折舊估算","cat":"預算管理"},{"n":100,"name":"重新裝修間隔","desc":"建議翻新週期","cat":"預算管理"}];
 renderIndustry({ tools: window.TOOLS, slug: 'interior' });
+</script>
+<div class="lib-float" id="libFloat">
+  <div>
+    <b><em>NT$2,800</em>建築家 CAD 圖庫合輯 PRO</b>
+    <span>4,200+ DWG · 加贈 500 Tools · 7 天退款</span>
+  </div>
+  <a href="../#buy">立即購買</a>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('libFloat');
+  if (!el) return;
+  function update() {
+    el.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
 </script>
 </body></html>
