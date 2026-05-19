@@ -490,10 +490,179 @@ a:hover { text-decoration: underline; }
   padding-right: 36px; -webkit-appearance: none; -moz-appearance: none; appearance: none;
 }
 .t-color { padding: 4px; height: 46px; cursor: pointer; }
+
+/* ============== Library promo (added) ============== */
+.lib-top {
+  background: linear-gradient(90deg, #0b1220, #11254a);
+  color: #fef3ec; text-align: center; padding: 9px 14px;
+  font-size: 13px; letter-spacing: .02em;
+}
+.lib-top b { color: #ff7a3d; }
+.lib-top a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+.nav-buy-lib {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 999px;
+  background: #ff7a3d; color: #fff !important; font-weight: 700; font-size: 12.5px;
+  transition: background .18s;
+}
+.nav-buy-lib:hover { background: #e25a17; text-decoration: none !important; }
+.nav-buy-lib::after { content: " →"; }
+
+.lib-promo {
+  max-width: 1080px; margin: 50px auto 30px; padding: 0 22px;
+}
+.lib-promo-card {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px;
+  padding: 44px 44px; border-radius: 24px;
+  background:
+    radial-gradient(700px 350px at 100% 100%, rgba(255,122,61,.22), transparent 60%),
+    linear-gradient(160deg, #0b1730, #050b16);
+  color: #fff;
+  box-shadow: 0 28px 60px rgba(11,18,32,.18);
+}
+.lib-promo-card::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 44px 44px;
+  mask-image: radial-gradient(at 0% 0%, #000, transparent 70%);
+  pointer-events: none;
+}
+.lib-promo-eye {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 13px; border-radius: 999px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+  color: #fdbb91; font-size: 12px; font-weight: 800;
+  letter-spacing: .04em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.lib-promo-card h3 {
+  position: relative;
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(24px, 3vw, 36px); font-weight: 900;
+  line-height: 1.18; color: #fff; margin: 0;
+  letter-spacing: -.008em;
+}
+.lib-promo-card h3 .hl { color: #ff7a3d; }
+.lib-promo-card p {
+  position: relative;
+  margin: 14px 0 0; color: #c0cbdc; font-size: 15.5px; line-height: 1.7;
+}
+.lib-promo-meta {
+  position: relative;
+  display: flex; flex-wrap: wrap; gap: 16px;
+  margin: 18px 0;
+}
+.lib-promo-meta div {
+  display: inline-flex; gap: 8px; align-items: baseline;
+  color: #e7eef9; font-size: 13.5px;
+}
+.lib-promo-meta b { color: #fff; font-family: "Noto Serif TC", serif; font-size: 19px; }
+.lib-promo-cta {
+  position: relative;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.btn-library-buy {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 14px 26px; border-radius: 999px;
+  background: linear-gradient(180deg, #ff8c52, #ff7a3d);
+  color: #fff; font-weight: 800; font-size: 15px;
+  box-shadow: 0 16px 30px -10px rgba(226, 90, 23, 0.55);
+  transition: all .18s ease;
+}
+.btn-library-buy:hover { background: linear-gradient(180deg, #ff7a3d, #e25a17); text-decoration: none; transform: translateY(-1px); }
+.btn-library-buy::after { content: " →"; }
+.btn-library-ghost {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 13px 22px; border-radius: 999px;
+  background: rgba(255,255,255,.05); color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+  font-weight: 700; font-size: 14.5px;
+  transition: all .18s ease;
+}
+.btn-library-ghost:hover { background: rgba(255,255,255,.1); text-decoration: none; }
+.btn-library-ghost::after { content: " ›"; }
+.lib-promo-price {
+  position: relative;
+  display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px;
+}
+.lib-promo-price .now {
+  font-family: "Noto Serif TC", serif; font-size: 38px;
+  line-height: 1; color: #fff; font-weight: 900;
+}
+.lib-promo-price .now em {
+  font-style: normal; font-size: 18px;
+  color: #ff7a3d; margin-right: 4px;
+  font-family: "Inter", sans-serif; font-weight: 800;
+}
+.lib-promo-price .was { color: #8aa0c8; text-decoration: line-through; font-size: 16px; }
+.lib-promo-price .save {
+  padding: 3px 8px; background: #ff7a3d; color: #fff;
+  font-size: 11.5px; font-weight: 800; border-radius: 5px;
+}
+.lib-promo-images {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.lib-promo-images img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  background: #0a142a; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 12px 24px rgba(0,0,0,.3);
+}
+
+@media (max-width: 900px) {
+  .lib-promo-card { grid-template-columns: 1fr; padding: 30px 24px; }
+  .lib-promo-images { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 500px) {
+  .lib-promo-card { padding: 26px 20px; }
+  .lib-promo-cta { width: 100%; }
+  .btn-library-buy, .btn-library-ghost { flex: 1; justify-content: center; }
+}
+
+/* Floating sticky CTA */
+.lib-float {
+  position: fixed; z-index: 90;
+  left: 50%; bottom: 16px;
+  transform: translate(-50%, 20px);
+  width: min(620px, calc(100% - 24px));
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 12px;
+  padding: 10px 12px 10px 18px;
+  border-radius: 14px;
+  background: rgba(11,18,32,.94);
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  backdrop-filter: blur(14px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.lib-float.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.lib-float b { display: block; line-height: 1.3; font-size: 14px; }
+.lib-float b em { font-style: normal; color: #ff7a3d; font-family: "Noto Serif TC", serif; font-size: 17px; margin-right: 4px; }
+.lib-float span { color: #b6c5e4; font-size: 12px; }
+.lib-float a {
+  display: inline-flex; align-items: center;
+  padding: 10px 18px; border-radius: 10px;
+  background: #ff7a3d; color: #fff; font-weight: 800; font-size: 14px;
+  white-space: nowrap;
+}
+.lib-float a:hover { background: #e25a17; text-decoration: none; }
+
+@media (max-width: 600px) {
+  .lib-float { grid-template-columns: 1fr; padding: 12px; }
+  .lib-float a { width: 100%; justify-content: center; }
+}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0268893833921284" crossorigin="anonymous"></script>
 </head>
 <body class="theme-landscape">
+<div class="lib-top">免費工具 · <b>建築家 CAD 圖庫 NT$2,800</b> 一次買斷 4,200+ DWG · <a href="../">前往圖庫 →</a></div>
 <nav class="nav"><div class="nav-inner">
   <a href="index.html" class="nav-brand">🛠 500 Tools</a>
   <div class="nav-links">
@@ -502,6 +671,7 @@ a:hover { text-decoration: underline; }
     <a href="realestate.html">房地產</a>
     <a href="landscape.html">景觀園藝</a>
     <a href="mep.html">機電水電</a>
+    <a class="nav-buy-lib" href="../">取得 CAD 圖庫</a>
   </div>
 </div></nav>
 
@@ -516,6 +686,36 @@ a:hover { text-decoration: underline; }
 
 <div class="cats" id="cats" role="tablist"></div>
 <main class="tools-grid" id="tools"></main>
+<section class="lib-promo">
+  <div class="lib-promo-card">
+    <div>
+      <span class="lib-promo-eye">▼ 給景觀設計者的 18 年累積</span>
+      <h3>用完工具，把整套 <span class="hl">4,200+ DWG 圖庫</span><br>帶回事務所。</h3>
+      <p>綠覆率、植栽計算完，把建築設計圖庫帶回事務所，與建築團隊無縫接軌。立面、剖面、牆身、樓梯、結構詳圖、門窗五金、衛浴廚具 — 全部依台灣建築工作流整理好。下班前付款，下班前就能交圖。</p>
+      <div class="lib-promo-meta">
+        <div><b>4,200+</b><span>DWG / DXF</span></div>
+        <div><b>1,842★</b><span>事務所 4.9 評分</span></div>
+        <div><b>30 秒</b><span>寄送下載連結</span></div>
+        <div><b>7 天</b><span>不滿意退款</span></div>
+      </div>
+      <div class="lib-promo-price">
+        <div class="now"><em>NT$</em>2,800</div>
+        <span class="was">NT$ 4,200</span>
+        <span class="save">省 33%</span>
+      </div>
+      <div class="lib-promo-cta">
+        <a href="../#buy" class="btn-library-buy">立即購買圖庫</a>
+        <a href="../#gallery" class="btn-library-ghost">先看 36 張圖例</a>
+      </div>
+    </div>
+    <div class="lib-promo-images" aria-hidden="true">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/a2/a2-1.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b9/sshot-3.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b3/sshot-11.jpg" alt="">
+      <img src="https://taiwanarch.jushiung.workers.dev/assets/architect/b7-1/sshot-5.jpg" alt="">
+    </div>
+  </div>
+</section>
 
 <div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-0268893833921284" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
 
@@ -586,5 +786,23 @@ a:hover { text-decoration: underline; }
 <script>
 window.TOOLS = [{"n":1,"name":"草皮鋪設用量","desc":"草卷數量計算","cat":"植栽計算"},{"n":2,"name":"喬木種植間距","desc":"由樹種推間距","cat":"植栽計算"},{"n":3,"name":"灌木叢密度","desc":"每 m² 灌木數","cat":"植栽計算"},{"n":4,"name":"花壇植栽量","desc":"草花密度","cat":"植栽計算"},{"n":5,"name":"行道樹間距","desc":"由路長與冠幅","cat":"植栽計算"},{"n":6,"name":"樹穴尺寸","desc":"由樹徑推樹穴","cat":"植栽計算"},{"n":7,"name":"球根花卉用量","desc":"球根花密度","cat":"植栽計算"},{"n":8,"name":"草種播種量","desc":"草種播種克數","cat":"植栽計算"},{"n":9,"name":"屋頂綠化載重","desc":"飽和狀態載重","cat":"植栽計算"},{"n":10,"name":"室內植物採光","desc":"由位置推光照","cat":"植栽計算"},{"n":11,"name":"盆栽尺寸建議","desc":"由株徑推盆口徑","cat":"植栽計算"},{"n":12,"name":"樹冠遮蔭","desc":"樹冠投影面積","cat":"物理環境"},{"n":13,"name":"葉面積指數 LAI","desc":"葉面積 / 地面","cat":"植栽計算"},{"n":14,"name":"修剪比例","desc":"枝葉修剪上限","cat":"修剪養護"},{"n":15,"name":"換盆週期","desc":"由根盤判斷","cat":"修剪養護"},{"n":16,"name":"灌溉用水量","desc":"每日用水","cat":"灌溉水分"},{"n":17,"name":"滴灌用水","desc":"由滴頭數推用水","cat":"灌溉水分"},{"n":18,"name":"噴灌覆蓋","desc":"噴頭覆蓋面積","cat":"灌溉水分"},{"n":19,"name":"水管管徑選擇","desc":"由流量推管徑","cat":"灌溉水分"},{"n":20,"name":"雨水回收容量","desc":"年雨水可收量","cat":"灌溉水分"},{"n":21,"name":"蒸發散 ET","desc":"由溫度估蒸散","cat":"灌溉水分"},{"n":22,"name":"土壤含水量","desc":"由濕重乾重","cat":"灌溉水分"},{"n":23,"name":"水池循環量","desc":"水池循環泵選用","cat":"灌溉水分"},{"n":24,"name":"儲水塔容量","desc":"灌溉用水塔","cat":"灌溉水分"},{"n":25,"name":"管路壓損","desc":"管路摩擦損失(簡化)","cat":"灌溉水分"},{"n":26,"name":"NPK 配比","desc":"由肥料推養分","cat":"肥料介質"},{"n":27,"name":"有機肥用量","desc":"花圃施肥","cat":"肥料介質"},{"n":28,"name":"葉面肥稀釋","desc":"葉肥噴灑","cat":"肥料介質"},{"n":29,"name":"介質配方","desc":"標準培養土","cat":"肥料介質"},{"n":30,"name":"pH 調整","desc":"硫粉改酸性","cat":"肥料介質"},{"n":31,"name":"EC 值換算","desc":"溶液濃度","cat":"肥料介質"},{"n":32,"name":"病蟲害稀釋","desc":"藥劑稀釋","cat":"肥料介質"},{"n":33,"name":"修剪時機","desc":"由樹種推時節","cat":"修剪養護"},{"n":34,"name":"扦插成功率","desc":"由季節估","cat":"修剪養護"},{"n":35,"name":"嫁接時機","desc":"季節判別","cat":"修剪養護"},{"n":36,"name":"葉片清潔","desc":"葉面塵蓋判別","cat":"修剪養護"},{"n":37,"name":"修剪比例上限","desc":"避免造成傷害","cat":"修剪養護"},{"n":38,"name":"病蟲害週期","desc":"由月份判別風險","cat":"修剪養護"},{"n":39,"name":"葉光合估算","desc":"葉片日光合產出","cat":"修剪養護"},{"n":40,"name":"季節性開花","desc":"由季節推開花植物","cat":"修剪養護"},{"n":41,"name":"庭院黃金分割","desc":"主景距離分割","cat":"設計規劃"},{"n":42,"name":"植栽層次配比","desc":"高中低層比例","cat":"設計規劃"},{"n":43,"name":"庭園燈具數","desc":"由步道長算燈數","cat":"設計規劃"},{"n":44,"name":"季相變化","desc":"四季開花排程","cat":"設計規劃"},{"n":45,"name":"蜜源植物","desc":"蝴蝶 / 蜜蜂","cat":"設計規劃"},{"n":46,"name":"食用景觀","desc":"可食植物比例","cat":"設計規劃"},{"n":47,"name":"日式庭院石景","desc":"枯山水石頭數","cat":"設計規劃"},{"n":48,"name":"英式花徑","desc":"花徑層次","cat":"設計規劃"},{"n":49,"name":"熱帶花園構成","desc":"植物比例","cat":"設計規劃"},{"n":50,"name":"視覺焦點數","desc":"庭院視點規劃","cat":"設計規劃"},{"n":51,"name":"樹冠投影面積","desc":"由冠幅推遮蔭","cat":"物理環境"},{"n":52,"name":"葉面降溫估算","desc":"植栽降溫概算","cat":"物理環境"},{"n":53,"name":"防風林設計","desc":"由風速推樹高","cat":"物理環境"},{"n":54,"name":"防火樹種","desc":"防火帶寬度","cat":"物理環境"},{"n":55,"name":"抗鹽植物","desc":"距海多遠需抗鹽","cat":"物理環境"},{"n":56,"name":"耐旱植物","desc":"由月降雨推","cat":"物理環境"},{"n":57,"name":"耐寒植物","desc":"由最低溫推","cat":"物理環境"},{"n":58,"name":"PM2.5 攔截","desc":"植栽降塵估算","cat":"物理環境"},{"n":59,"name":"噪音降低","desc":"植栽吸音","cat":"物理環境"},{"n":60,"name":"溫室遮陰率","desc":"遮陰網規格","cat":"物理環境"},{"n":61,"name":"苗木運送距離","desc":"運費估算","cat":"苗木採購"},{"n":62,"name":"種子催芽","desc":"催芽時間估","cat":"苗木採購"},{"n":63,"name":"種子發芽率","desc":"由發芽數推","cat":"苗木採購"},{"n":64,"name":"球根冷藏","desc":"冷藏時數","cat":"苗木採購"},{"n":65,"name":"移植存活率","desc":"由季節推","cat":"苗木採購"},{"n":66,"name":"移植季節","desc":"建議移植月份","cat":"苗木採購"},{"n":67,"name":"苗木保固期","desc":"標準保固","cat":"苗木採購"},{"n":68,"name":"苗木檢疫","desc":"進口苗木需求","cat":"苗木採購"},{"n":69,"name":"苗圃容器","desc":"由樹徑推容器","cat":"苗木採購"},{"n":70,"name":"養護人力","desc":"由面積算人力","cat":"苗木採購"},{"n":71,"name":"草坪維護週期","desc":"修剪頻率","cat":"養護管理"},{"n":72,"name":"草坪施肥量","desc":"年度施肥","cat":"養護管理"},{"n":73,"name":"植物澆水量","desc":"盆栽澆水","cat":"養護管理"},{"n":74,"name":"步道材質","desc":"由用途推材質","cat":"硬景觀"},{"n":75,"name":"圍籬高度","desc":"由用途推高度","cat":"硬景觀"},{"n":76,"name":"觀景台尺寸","desc":"由人數推面積","cat":"硬景觀"},{"n":77,"name":"涼亭尺寸","desc":"亭子規模","cat":"硬景觀"},{"n":78,"name":"水景安全深度","desc":"水池安全","cat":"硬景觀"},{"n":79,"name":"兒童遊戲區","desc":"安全墊面積","cat":"硬景觀"},{"n":80,"name":"寵物友善設計","desc":"避毒草種篩選","cat":"硬景觀"},{"n":81,"name":"溫室面積","desc":"由作物面積推","cat":"溫室"},{"n":82,"name":"溫室通風","desc":"由體積推風扇","cat":"溫室"},{"n":83,"name":"溫室遮陰網","desc":"遮陰率對照","cat":"溫室"},{"n":84,"name":"水耕用水","desc":"水耕循環","cat":"溫室"},{"n":85,"name":"溫室加溫","desc":"由體積推熱負荷","cat":"溫室"},{"n":86,"name":"覆蓋作物","desc":"覆蓋種子量","cat":"養護管理"},{"n":87,"name":"輪作建議","desc":"由前作推下作","cat":"養護管理"},{"n":88,"name":"堆肥配比","desc":"碳氮比","cat":"養護管理"},{"n":89,"name":"病害噴藥週期","desc":"預防 / 治療","cat":"養護管理"},{"n":90,"name":"灌溉電費","desc":"水泵運轉電費","cat":"養護管理"},{"n":91,"name":"棚架材料","desc":"棚架用料估算","cat":"硬景觀"},{"n":92,"name":"花台尺寸","desc":"花台高度","cat":"硬景觀"},{"n":93,"name":"自動灌溉時段","desc":"建議灌溉時段","cat":"灌溉水分"},{"n":94,"name":"草種選擇","desc":"由用途推草種","cat":"設計規劃"},{"n":95,"name":"花期排程","desc":"四季開花覆蓋率","cat":"設計規劃"},{"n":96,"name":"花卉香氣選擇","desc":"由季節推香花","cat":"設計規劃"},{"n":97,"name":"立體綠化載重","desc":"垂直綠牆載重","cat":"設計規劃"},{"n":98,"name":"環保材料","desc":"由石材推 CO2","cat":"設計規劃"},{"n":99,"name":"年養護成本","desc":"由面積推","cat":"設計規劃"},{"n":100,"name":"植栽碳吸存","desc":"年固碳量","cat":"設計規劃"}];
 renderIndustry({ tools: window.TOOLS, slug: 'landscape' });
+</script>
+<div class="lib-float" id="libFloat">
+  <div>
+    <b><em>NT$2,800</em>建築家 CAD 圖庫合輯 PRO</b>
+    <span>4,200+ DWG · 加贈 500 Tools · 7 天退款</span>
+  </div>
+  <a href="../#buy">立即購買</a>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('libFloat');
+  if (!el) return;
+  function update() {
+    el.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
 </script>
 </body></html>
